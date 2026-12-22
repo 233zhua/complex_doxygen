@@ -1,22 +1,25 @@
-# Makefile v1 for Lab 9 - single directory build
+# Makefile v2 for Lab 9 - build into bin/ and bin/obj/
 CXX      = g++
 CXXFLAGS = -g -Wall
-PROG     = testcmp.exe
-OBJ      = testcmp.o mycomplex.o
+
+BIN      = bin
+OBJDIR   = bin/obj
+PROG     = $(BIN)/testcmp.exe
+OBJ      = $(OBJDIR)/testcmp.o $(OBJDIR)/mycomplex.o
 
 .PHONY: all clean
 
 all: $(PROG)
 
 $(PROG): $(OBJ)
+	-@if not exist bin md bin
 	$(CXX) $(CXXFLAGS) -o $@ $(OBJ)
 
-testcmp.o: testcmp.cpp mycomplex.h
-	$(CXX) $(CXXFLAGS) -c $< -o $@
-
-mycomplex.o: mycomplex.cpp mycomplex.h
+$(OBJDIR)/%.o: %.cpp mycomplex.h
+	-@if not exist bin\obj md bin\obj
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	-@del /Q *.o 2>NUL
-	-@del /Q $(PROG) 2>NUL
+	-@del /Q bin\obj\*.o 2>NUL
+	-@del /Q bin\testcmp.exe 2>NUL
+	-@rmdir /S /Q bin 2>NUL
